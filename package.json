@@ -1,0 +1,32 @@
+
+{
+  "name": "playwrightframework",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Enterprise-level Playwright TypeScript Automation Framework",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:qa": "cross-env TEST_ENV=qa playwright test",
+    "test:uat": "cross-env TEST_ENV=uat playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:sanity": "playwright test --grep @sanity",
+    "test:regression": "playwright test --grep @regression",
+    "test:report": "playwright show-report",
+    "check:types": "tsc --noEmit",
+    "check": "npm run check:types"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "cross-env": "^10.1.0",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "winston": "^3.19.0"
+  }
+}
