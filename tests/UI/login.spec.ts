@@ -11,9 +11,7 @@ test.describe('OrangeHRM - Login Module', () => {
   logger.info('Opening OrangeHRM login page');
 
   await loginPage.navigate('/web/index.php/auth/login');
-
   await loginPage.verifyLoginPage();
-
   // Wait until the username field is available.
   await loginPage.verifyUsernameField();
 });
@@ -65,14 +63,12 @@ test.describe('OrangeHRM - Login Module', () => {
   // TC04 - Verify invalid username.
   test('TC04 - Verify invalid username @sanity @regression', async ({ loginPage }) => {
     await test.step('Login with invalid username', async () => {
-      await loginPage.login(
-        loginTestData.invalidUsername.username,
-        loginTestData.invalidUsername.password,
+      await loginPage.login(loginTestData.invalidUsername.username,loginTestData.invalidUsername.password,
       );
     });
 
     await test.step('Verify invalid credentials message', async () => {
-      await loginPage.verifyLoginError('Invalid credentials');
+    await loginPage.verifyLoginError( loginTestData.invalidUsername.expectedMessage,);
     });
   });
 

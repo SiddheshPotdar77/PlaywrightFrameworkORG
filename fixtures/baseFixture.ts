@@ -1,24 +1,32 @@
-
-// Import Playwright's base test and expect.
 import { test as base, expect } from '@playwright/test';
-
-// Import the OrangeHRM LoginPage.
 import { LoginPage } from '../pages/LoginPage.js';
+import { DashboardPage } from '../pages/DashboardPage.js';
+import { logger } from '../utils/logger.js';
 
-// Define custom fixture types.
+// Define reusable application fixtures.
 type AppFixtures = {
   loginPage: LoginPage;
+  dashboardPage: DashboardPage;
 };
 
-// Extend Playwright with the LoginPage fixture.
 export const test = base.extend<AppFixtures>({
-  // Create a fresh LoginPage instance for each test.
+  // Initialize LoginPage fixture.
   loginPage: async ({ page }, use) => {
-    const loginPage = new LoginPage(page);
+    logger.debug('Initializing LoginPage fixture');
 
-    await use(loginPage);
+    await use(new LoginPage(page));
+
+    logger.debug('LoginPage fixture teardown completed');
+  },
+
+  // Initialize DashboardPage fixture.
+  dashboardPage: async ({ page }, use) => {
+    logger.debug('Initializing DashboardPage fixture');
+
+    await use(new DashboardPage(page));
+
+    logger.debug('DashboardPage fixture teardown completed');
   },
 });
 
-// Export expect for assertions.
 export { expect };
