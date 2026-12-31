@@ -2,6 +2,9 @@
 // Import Playwright types and expect.
 import { expect, type Locator, type Page } from '@playwright/test';
 
+// Import the centralized Winston logger.
+import { logger } from '../utils/logger.js';
+
 // Create a reusable parent class for all page objects.
 export class BasePage {
   // Encapsulate the browser page for child classes.
@@ -12,22 +15,50 @@ export class BasePage {
     this.page = page;
   }
 
-  // Navigate to a URL and wait for the DOM to load.
-async navigate(url: string): Promise<void> {
-   await this.page.goto(url, {
-    waitUntil: 'domcontentloaded',
-    timeout: 45000,
-  });
-}
+  // Navigate to a URL and handle navigation failures.
+  async navigate(url: string): Promise<void> {
+    try {
+      await this.page.goto(url, {
+        waitUntil: 'domcontentloaded',
+        timeout: 45000,
+      });
+    } catch (error: unknown) {
+      // Log the original navigation error.
+      if (error instanceof Error) {
+        logger.error(`BasePage: Navigation failed for URL: ${url}`, error);
+      } else {
+        logger.error(`BasePage: Navigation failed: ${String(error)}`);
+      }
+
+      // Rethrow the error with additional context.
+      throw new Error(`BasePage: Failed to navigate to ${url}.`, {
+        cause: error,
+      });
+    }
+  }
 
   // Return the current page URL.
   async getCurrentURL(): Promise<string> {
     return this.page.url();
   }
 
-  // Click any locator.
+  // Click any locator and handle unexpected errors.
   async click(locator: Locator): Promise<void> {
-    await locator.click();
+    try {
+      await locator.click();
+    } catch (error: unknown) {
+      // Log the original click error.
+      if (error instanceof Error) {
+        logger.error('BasePage: Click operation failed', error);
+      } else {
+        logger.error(`BasePage: Click operation failed: ${String(error)}`);
+      }
+
+      // Rethrow the error with additional context.
+      throw new Error('BasePage: Failed to click the element.', {
+        cause: error,
+      });
+    }
   }
 
   // Enter text into any input field.
