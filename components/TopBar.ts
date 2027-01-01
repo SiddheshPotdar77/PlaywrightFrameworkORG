@@ -1,4 +1,3 @@
-
 // Import Playwright Locator and Page types.
 import type { Locator, Page } from '@playwright/test';
 

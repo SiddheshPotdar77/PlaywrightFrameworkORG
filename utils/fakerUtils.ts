@@ -3,7 +3,6 @@ import { faker } from '@faker-js/faker';
 
 // Create reusable dynamic test data methods.
 export class FakerUtils {
-
   // Generate a random first name.
   static getFirstName(): string {
     return faker.person.firstName();

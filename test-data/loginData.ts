@@ -14,7 +14,6 @@ interface NegativeLoginData extends LoginCredentials {
 
 // Store all OrangeHRM login test data.
 export const loginTestData = {
-
   // Valid login credentials.
   validCredentials: {
     username: env.username,

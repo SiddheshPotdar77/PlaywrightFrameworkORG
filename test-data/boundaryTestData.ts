@@ -1,6 +1,5 @@
 // Define reusable boundary test data.
 export const boundaryTestData = {
-
   // Positive test data.
   positive: {
     validUsername: 'Admin',

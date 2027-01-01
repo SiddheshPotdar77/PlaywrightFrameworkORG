@@ -1,6 +1,5 @@
-
-// Import Playwright Locator and Page types.
-import type { Locator, Page } from '@playwright/test';
+// Import Playwright assertion and Locator/Page types.
+import { expect, type Locator, type Page } from '@playwright/test';
 
 // Import the reusable BasePage class.
 import { BasePage } from './BasePage.js';
@@ -46,6 +45,16 @@ export class LoginPage extends BasePage {
     await this.verifyVisible(this.usernameInput);
   }
 
+  // Verify password field visibility.
+  async verifyPasswordField(): Promise<void> {
+    await this.verifyVisible(this.passwordInput);
+  }
+
+  // Verify login button visibility.
+  async verifyLoginButton(): Promise<void> {
+    await this.verifyVisible(this.loginButton);
+  }
+
   // Enter the OrangeHRM username.
   async enterUsername(username: string): Promise<void> {
     await this.fill(this.usernameInput, username);
@@ -72,6 +81,17 @@ export class LoginPage extends BasePage {
     logger.info('LoginPage: Login form submitted');
   }
 
+  // Perform login using the Enter key.
+  async loginUsingEnterKey(username: string, password: string): Promise<void> {
+    logger.info('LoginPage: Starting login using Enter key');
+
+    await this.enterUsername(username);
+    await this.enterPassword(password);
+    await this.passwordInput.press('Enter');
+
+    logger.info('LoginPage: Login submitted using Enter key');
+  }
+
   // Verify that the company logo is visible.
   async verifyCompanyLogo(): Promise<void> {
     await this.verifyVisible(this.companyLogo);
@@ -93,20 +113,25 @@ export class LoginPage extends BasePage {
     await this.verifyText(this.passwordRequiredMessage, 'Required');
   }
 
+  // Verify that the password input is masked.
+  async verifyPasswordIsMasked(): Promise<void> {
+    await expect(this.passwordInput).toHaveAttribute('type', 'password');
+  }
+
   // Verify that the login page is ready.
   async verifyLoginPage(): Promise<void> {
     await this.verifyURL(/\/auth\/login/);
-    await this.verifyVisible(this.usernameInput);
-    await this.verifyVisible(this.passwordInput);
-    await this.verifyVisible(this.loginButton);
+    await this.verifyUsernameField();
+    await this.verifyPasswordField();
+    await this.verifyLoginButton();
   }
 
-  // Read login error only when it is visible.
+  // Read login error message when visible.
   async getLoginErrorMessage(): Promise<string | null> {
-    if (await this.loginErrorMessage.isVisible()) {
-      return await this.loginErrorMessage.textContent();
+    if (!(await this.loginErrorMessage.isVisible())) {
+      return null;
     }
 
-    return null;
+    return (await this.loginErrorMessage.textContent())?.trim() ?? null;
   }
 }

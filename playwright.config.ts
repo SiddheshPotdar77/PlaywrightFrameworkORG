@@ -1,4 +1,3 @@
-
 import { defineConfig, devices } from '@playwright/test';
 import { env } from './config/env.js';
 
@@ -10,8 +9,14 @@ export default defineConfig({
   // Define the test directory.
   testDir: './tests',
 
+  // Execute once before the complete test run.
+  //globalSetup: './global-setup/globalSetup.ts',
+
+  // Execute once after the complete test run.
+  //globalTeardown: './global-teardown/globalTeardown.ts',
+
   // Keep parallel execution disabled until test isolation is confirmed.
-  fullyParallel: false,
+  fullyParallel: true,
 
   // Prevent accidental test.only execution in CI.
   forbidOnly: Boolean(process.env.CI),
@@ -20,7 +25,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
 
   // Use one worker in CI for stable execution.
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 2 : '50%',
 
   // Store test execution artifacts.
   outputDir: './test-results',
@@ -33,7 +38,9 @@ export default defineConfig({
   // Configure test reporters.
   reporter: [
     ['list'],
-    ['html', { open: 'never' }], ['json', { outputFile: 'test-results/results.json' }], ['allure-playwright'],
+    ['html', { open: 'never' }],
+    ['json', { outputFile: 'test-results/results.json' }],
+    ['allure-playwright'],
   ],
 
   // Configure shared browser settings.
@@ -54,8 +61,27 @@ export default defineConfig({
 
   // Configure browser projects.
   projects: [
+    // Execute authentication setup before authenticated tests.
+    {
+      name: 'setup',
+      testMatch: '**/auth.setup.ts',
+    },
+
+    // Execute authenticated tests using saved browser state.
     {
       name: 'chromium',
+      dependencies: ['setup'],
+      testIgnore: ['**/auth.setup.ts', '**/login.spec.ts'],
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'playwright/.auth/user.json',
+      },
+    },
+
+    // Execute login tests without authentication.
+    {
+      name: 'chromium-unauthenticated',
+      testMatch: '**/login.spec.ts',
       use: {
         ...devices['Desktop Chrome'],
       },

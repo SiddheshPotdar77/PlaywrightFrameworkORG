@@ -37,3 +37,9 @@ Thumbs.db
 # Environment secrets
 config/environments/*.env
 !config/environments/*.env.example
+
+# Ignore Playwright authentication state.
+playwright/.auth/
+
+eslint-errors.txt
+test-data/files/

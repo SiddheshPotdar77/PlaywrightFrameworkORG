@@ -6,6 +6,10 @@
   "description": "Enterprise-level Playwright TypeScript Automation Framework",
   "scripts": {
     "test": "playwright test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:debug": "playwright test --debug",
@@ -22,16 +26,22 @@
     "allure:serve": "allure serve allure-results"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "allure-commandline": "^2.36.0",
     "allure-playwright": "^3.17.0",
     "cross-env": "^10.1.0",
-    "typescript": "^7.1.2",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.79.0",
     "winston-daily-rotate-file": "^5.0.0"
   },
   "dependencies": {
+    "ajv": "^8.21.0",
     "dotenv": "^18.0.10",
     "winston": "^3.19.0"
   }
