@@ -16,11 +16,13 @@ test.describe('OrangeHRM - Logout Module', () => {
   });
 
   // Log test execution status.
-  test.afterEach(async (_, testInfo) => {
-    logger.info(
-      `Test Status: ${testInfo.status} | Test: ${testInfo.title} | Duration: ${testInfo.duration}ms`,
-    );
-  });
+ test.afterEach(async ({page}, testInfo) => {
+  // Log test execution status after every test.
+  logger.info(
+    `Test Status: ${testInfo.status} | Test: ${testInfo.title} | Duration: ${testInfo.duration}ms`,
+  );
+  void page;
+});
 
   // TC01 - Verify logout.
   test('TC01 - Verify logout @smoke @regression', async ({ dashboardPage }) => {

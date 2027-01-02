@@ -18,11 +18,13 @@ test.describe('OrangeHRM - Dashboard Module', () => {
   });
 
   // Log test execution status after every test.
-  test.afterEach(async (_, testInfo) => {
-    logger.info(
-      `Dashboard Module | Status: ${testInfo.status} | Test: ${testInfo.title} | Duration: ${testInfo.duration}ms`,
-    );
-  });
+  test.afterEach(async ({page}, testInfo) => {
+  // Log test execution status after every test.
+  logger.info(
+    `Dashboard Module | Status: ${testInfo.status} | Test: ${testInfo.title} | Duration: ${testInfo.duration}ms`,
+  );
+  void page
+});
 
   // TC01 - Verify dashboard page.
   test('TC01 - Verify dashboard page @smoke @regression', async ({
@@ -117,21 +119,24 @@ test.describe('OrangeHRM - Dashboard Module', () => {
   });
 
   // TC10 - Verify browser back navigation.
-  test('TC10 - Verify browser back navigation @regression', async ({
-    dashboardPage,
-    page,
-  }) => {
-    await test.step('Navigate to Admin module', async () => {
-      await dashboardPage.sideMenu.clickMenuItem('Admin');
-      await dashboardPage.verifyURL(/admin\/viewSystemUsers/);
-    });
+test('TC10 - Verify browser back navigation @regression', async ({
+  dashboardPage,
+  page,
+}) => {
+  await test.step('Navigate to Admin module', async () => {
+    logger.info(`Current URL before Admin: ${page.url()}`);
 
-    await test.step('Navigate back to dashboard', async () => {
-      await page.goBack();
-    });
+    await dashboardPage.sideMenu.clickMenuItem('Admin');
 
-    await test.step('Verify dashboard page', async () => {
-      await dashboardPage.verifyDashboardPage();
-    });
+    logger.info(`Current URL after Admin click: ${page.url()}`);
+
+    await dashboardPage.verifyURL(/admin\/viewSystemUsers/);
   });
+
+  await test.step('Navigate back to dashboard', async () => {
+    await page.goBack();
+
+    await dashboardPage.verifyDashboardPage();
+  });
+});
 });

@@ -46,6 +46,13 @@ function getRequiredEnv(name: string): string {
   return value.trim();
 }
 
+// Read optional environment variables.
+function getOptionalEnv(name: string): string | undefined {
+  const value = process.env[name]?.trim();
+
+  return value || undefined;
+}
+
 // Validate and return application URLs.
 function getRequiredUrl(name: string): string {
   const value = getRequiredEnv(name);
@@ -77,4 +84,7 @@ export const env = {
   // Application login credentials.
   username: getRequiredEnv('USERNAME'),
   password: getRequiredEnv('PASSWORD'),
+
+  // Optional API authentication token.
+  apiToken: getOptionalEnv('API_TOKEN'),
 };

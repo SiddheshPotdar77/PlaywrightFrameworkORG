@@ -92,4 +92,66 @@ async deleteEmployee(id: number): Promise<void> {
   // Validate empty DELETE response.
   validateSchema(deleteEmployeeSchema, result);
 }
+
+   // Get employees using query parameters.
+  async getEmployees(
+    params: Record<string, string | number | boolean>,
+  ): Promise<Employee[]> {
+    // Send GET request with query parameters.
+    const response = await this.get(this.getEmployeeEndpoint(), {
+      params,
+    });
+
+    // Verify successful HTTP response.
+    await this.verifyStatus(response, 200);
+
+    // Read API response data.
+    const employees: unknown = await response.json();
+
+    // Validate response is an array.
+    if (!Array.isArray(employees)) {
+      throw new Error('API response must be an array.');
+    }
+
+    // Validate each employee response.
+    for (const employee of employees) {
+      validateSchema(employeeSchema, employee);
+    }
+
+    return employees as Employee[];
+  }
+
+  // Get employee details using custom request headers.
+async getEmployeeWithHeaders(
+  id: number,
+  headers: Record<string, string>,
+): Promise<Employee> {
+  const response = await this.get(
+    this.getEmployeeEndpoint(id),
+    { headers },
+  );
+
+  await this.verifyStatus(response, 200);
+
+  const employee: unknown = await response.json();
+
+  validateSchema(employeeSchema, employee);
+
+  return employee as Employee;
+}
+
+ // Get response headers for an employee API request.
+  async getEmployeeResponseHeaders(
+    id: number,
+  ): Promise<Record<string, string>> {
+    // Send GET request.
+    const response = await this.get(this.getEmployeeEndpoint(id));
+
+    // Verify successful response.
+    await this.verifyStatus(response, 200);
+
+    // Return actual response headers.
+    return response.headers();
+  }
+
 }
